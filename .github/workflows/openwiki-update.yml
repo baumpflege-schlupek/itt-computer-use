@@ -1,0 +1,90 @@
+# OpenWiki update via Claude Code and the company's Claude Max subscription (D-28, D-29).
+#
+# OpenWiki has no native Claude-subscription provider. This workflow therefore runs Claude Code
+# headless with the project-scoped OpenWiki MCP server (.mcp.json) and lets Claude write the pages –
+# the same path a developer uses in VS Code. This CI path is NOT documented by OpenWiki; treat it as
+# experimental. Fallback: run "Update this repository's OpenWiki" in VS Code and commit the result.
+#
+# Required secret: CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`, valid one year).
+# Repo setting: Settings › Actions › General › "Allow GitHub Actions to create and approve pull requests".
+# Canonical copy: itt-mission-control/workspace/templates/.github/workflows/openwiki-update.yml
+name: OpenWiki update
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1" # Mondays 05:17 UTC – weekly, deliberately sparse (shared subscription limit)
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: openwiki-update
+  cancel-in-progress: false
+
+env:
+  OPENWIKI_VERSION: "0.7.2"
+  OPENWIKI_TELEMETRY_DISABLED: "1"
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Skip repos without content
+        id: guard
+        run: |
+          if [ -z "$(git ls-files -- ':!*.md' ':!.github' ':!.claude' ':!.mcp.json' ':!.gitignore' ':!openwiki' | head -1)" ]; then
+            echo "Only docs/config in this repo – nothing to document yet."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v7
+        if: steps.guard.outputs.skip != 'true'
+        with:
+          node-version: "26"
+
+      - name: Install OpenWiki
+        if: steps.guard.outputs.skip != 'true'
+        run: npm install --global "openwiki@${OPENWIKI_VERSION}" mermaid@11.16.0 jsdom@29.1.1
+
+      - name: Update OpenWiki with Claude Code (Sonnet)
+        if: steps.guard.outputs.skip != 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          claude_args: >-
+            --model sonnet
+            --max-turns 200
+            --allowedTools "mcp__openwiki__*,Read,Glob,Grep,Bash(git rev-parse:*),Bash(git log:*),Bash(git diff:*),Bash(git ls-files:*)"
+          prompt: |
+            Update this repository's OpenWiki for changes since its last successful run.
+            If no wiki exists yet, initialize it from the current source and tests.
+            Follow the openwiki skill and use the openwiki MCP tools for the whole lifecycle.
+            Only OpenWiki may write files. Do not edit source code, docs/, plans/ or CLAUDE.md outside
+            the OpenWiki-managed block. Write the wiki in English.
+
+      - name: Remove transient run state
+        if: always() && steps.guard.outputs.skip != 'true'
+        run: rm -f -- openwiki/.run.json
+
+      - name: Open pull request
+        if: always() && steps.guard.outputs.skip != 'true'
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: openwiki/update
+          commit-message: "docs: update OpenWiki"
+          title: "docs: update OpenWiki"
+          body: |
+            Automated OpenWiki update (Claude Code, Sonnet, Max subscription – D-29).
+            Generated pages under `openwiki/` – review, do not hand-edit.
+          add-paths: |
+            openwiki
+            AGENTS.md
+            CLAUDE.md

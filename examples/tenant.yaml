@@ -1,0 +1,13 @@
+# Example with an invented business. Check: computer-use config validate examples/tenant.yaml
+schema_version: 1
+tenant:
+  id: steingarten-labs
+  name: Steingarten Labs
+locale: de
+model:
+  provider: gemini_cloud
+  project: example-project
+  location: eu # EU locations only; "global" is refused
+  model: gemini-3.8-flash
+browser:
+  allowed_hosts: [www.example.com]

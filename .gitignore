@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.egg-info/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+.env.*
+!.env.example
+secrets/
+storage-state/
+downloads/
+.DS_Store
+.claude/settings.local.json
+graphify-out/
+openwiki/.run.json

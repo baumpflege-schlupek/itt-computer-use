@@ -1,0 +1,5 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><title>Lager</title><link rel="stylesheet" href="/style.css"><header>Lager</header><main><h1>Lagerbestand</h1><form id="search"><label for="query">Artikel suchen</label><input id="query" autocomplete="off"><p><button>Suchen</button></p></form>
+<table><tbody id="rows"><tr hidden><td>Kletterseil<td class="amount">17</tr><tr hidden><td>Kletterhelm<td class="amount">9</tr><tr hidden><td>Astsäge<td class="amount">23</tr></tbody></table>
+<script>document.getElementById("search").onsubmit=e=>{e.preventDefault();const q=document.getElementById("query").value.trim().toLowerCase();
+for(const r of document.querySelectorAll("#rows tr"))r.hidden=!q||!r.cells[0].textContent.toLowerCase().includes(q)}</script>
+</main></html>

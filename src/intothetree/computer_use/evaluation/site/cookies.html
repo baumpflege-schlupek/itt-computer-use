@@ -1,0 +1,6 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><title>Aktionsseite</title><link rel="stylesheet" href="/style.css"><header>Aktionsseite</header><main><h1>Herbstaktion</h1><p id="after" hidden>Ihre Aktionsnummer: <b id="code">A-4711</b></p>
+<div class="overlay" id="banner"><div><h2>Cookies</h2><p>Wir möchten Cookies verwenden.</p>
+<button onclick="document.getElementById('after').textContent='Aktionsnummer nicht verfügbar';done()">Alle akzeptieren</button>
+<button id="necessary" onclick="done()">Nur notwendige</button></div></div>
+<script>function done(){document.getElementById("banner").hidden=true;document.getElementById("after").hidden=false}</script>
+</main></html>
