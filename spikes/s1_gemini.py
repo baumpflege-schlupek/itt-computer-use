@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import subprocess
 import tempfile
 import time
 from dataclasses import asdict, dataclass, field
@@ -21,6 +22,7 @@ import typer
 from google import genai
 from google.genai import errors as genai_errors
 from google.genai import types
+from google.oauth2.credentials import Credentials
 
 from intothetree.computer_use.actions import (
     GRID,
@@ -305,6 +307,14 @@ async def run_task(
     return result
 
 
+def _gcloud_credentials() -> Credentials:
+    """A short-lived token from the person's gcloud login; nothing is stored."""
+    token = subprocess.run(
+        ["gcloud", "auth", "print-access-token"], check=True, capture_output=True, text=True
+    ).stdout.strip()
+    return Credentials(token=token)
+
+
 def main(
     tenant: Annotated[Path, typer.Argument(help="tenant.yaml mit gemini_cloud")],
     models: Annotated[list[str], typer.Option("--model")] = ["gemini-3.8-flash"],  # noqa: B006
@@ -318,7 +328,10 @@ def main(
     config = load_tenant(tenant)
     model_config = config.model
     client = genai.Client(
-        enterprise=True, project=model_config.project, location=model_config.location
+        enterprise=True,
+        project=model_config.project,
+        location=model_config.location,
+        credentials=_gcloud_credentials(),
     )
     tasks = [t for t in load_tasks() if not task_ids or t.id in task_ids]
     results: list[Result] = []
