@@ -10,7 +10,7 @@
 | T3 | done | 2026-12-19 | Chrome, host allowlist, approvals; session reuse still open |
 | T2 | in-progress | 2026-12-19 | loader and EU check done; JSON Schema export open |
 | T0 | in-progress | 2026-12-19 | repo on GitHub (`baumpflege-schlupek/itt-computer-use`), branch `feat/initial-setup` pushed; no `main` yet, PR, OpenWiki secret and roadmap entry open |
-| S1 | todo | – | next; cloud steps confirmed individually by the CIO |
+| S1 | in-progress | 2026-12-19 | branch `spike/s1-gemini`; waiting for gcloud login (token expired, no ADC); cloud steps confirmed individually by the CIO |
 | S3 | todo | – | CIO believes the Cloud DPA is accepted; verify in the account before real data |
 | others | todo | – | |
 
