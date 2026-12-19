@@ -6,7 +6,7 @@ ITT-wide conventions come from the `itt` plugin (itt-mission-control). Decisions
 Active plan: `plans/2026-12-19-computer-use-service/` (PLAN.md, SESSION.md)
 
 ## Commands
-- Setup: `uv sync --extra dev` (Google Chrome must be installed)
+- Setup: `uv sync --extra dev` and `uv run playwright install --only-shell chromium` (tests run in this invisible browser; `demo` uses Google Chrome)
 - Check (run before "done"): `uv run ruff check . && uv run ruff format --check . && uv run mypy src && uv run pytest -n 4`
 - Watch a test task: `uv run computer-use demo contact_form`
 

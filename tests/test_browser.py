@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 import pytest
@@ -9,6 +10,9 @@ from intothetree.computer_use.evaluation.server import HOST, TestSite
 from intothetree.computer_use.evaluation.tasks import EvaluationTask, check, load_tasks, replay
 from intothetree.computer_use.policy import ApprovalRequest, Approver, HostAllowlist, PolicyError
 
+#: Default is Playwright's invisible browser, so no Chrome windows or icons pop up while testing.
+#: CI sets "chrome" to test with the real one.
+CHANNEL = os.environ.get("COMPUTER_USE_TEST_CHANNEL") or None
 TASKS = {task.id: task for task in load_tasks()}
 
 
@@ -16,9 +20,14 @@ async def allow(_: ApprovalRequest) -> bool:
     return True
 
 
-def open_session(path: Path, approver: Approver | None = None) -> BrowserSession:
-    options = {"approver": approver} if approver else {}
-    return BrowserSession(HostAllowlist([HOST]), path, headless=True, **options)
+async def deny(_: ApprovalRequest) -> bool:
+    return False
+
+
+def open_session(path: Path, approver: Approver = deny) -> BrowserSession:
+    return BrowserSession(
+        HostAllowlist([HOST]), path, approver=approver, headless=True, channel=CHANNEL
+    )
 
 
 def outside(site: TestSite) -> str:
