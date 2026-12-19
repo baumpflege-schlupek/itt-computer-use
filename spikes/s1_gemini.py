@@ -18,7 +18,6 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Annotated, Any
 
-import click
 import typer
 from google import genai
 from google.genai import errors as genai_errors
@@ -310,7 +309,7 @@ def _confirm(explanation: str) -> bool:
         return typer.confirm(
             f"Das Modell bittet um Bestätigung: {explanation} Ausführen?", default=False
         )
-    except click.exceptions.Abort:
+    except typer.Abort:
         return False
 
 
