@@ -18,6 +18,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Annotated, Any
 
+import click
 import typer
 from google import genai
 from google.genai import errors as genai_errors
@@ -269,11 +270,7 @@ async def run_task(
                     ):
                         result.confirmations += 1
                         explanation = str(safety.get("explanation", ""))
-                        if not await asyncio.to_thread(
-                            typer.confirm,
-                            f"Das Modell bittet um Bestätigung: {explanation} Ausführen?",
-                            default=False,
-                        ):
+                        if not await asyncio.to_thread(_confirm, explanation):
                             declined = True
                             break
                         reply["safety_acknowledgement"] = "true"
@@ -305,6 +302,16 @@ async def run_task(
     result.problems = outcome.problems + ([result.stopped] if result.stopped else [])
     result.passed = outcome.passed and result.stopped is None
     return result
+
+
+def _confirm(explanation: str) -> bool:
+    """Ask the person; without a terminal nobody can confirm, so the answer is no."""
+    try:
+        return typer.confirm(
+            f"Das Modell bittet um Bestätigung: {explanation} Ausführen?", default=False
+        )
+    except click.exceptions.Abort:
+        return False
 
 
 def _gcloud_credentials() -> Credentials:
