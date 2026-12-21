@@ -11,7 +11,7 @@
 | T2 | in-progress | 2026-12-19 | loader and EU check done; JSON Schema export open |
 | T0 | in-progress | 2026-12-20 | repo on GitHub with `main`, CI green on `main`; OpenWiki secret and roadmap entry open; registration in mission-control is PR #13 there |
 | S1 | in-progress | 2026-12-20 | first run on `eu` done: 8/10 for both models, see [S1-RESULTS.md](S1-RESULTS.md); repeats and the two tasks needing a confirmation are open |
-| S3 | todo | – | Cloud DPA not yet verified in the account. Google's online terms incorporate it; some agreements need a separate opt-in. Check the status at console.cloud.google.com/iam-admin/privacy for `itt-schlupek-prod` before real data |
+| S3 | in-progress | 2026-12-21 | Cloud DPA (version of 2026-06-08) accepted in the Cloud Console by the CIO on 2026-12-21. Still open: caching off, abuse logging assessed, need for a DPIA, record of processing |
 | others | todo | – | |
 
 ## Current state / how to resume
@@ -25,6 +25,7 @@
 - 2026-12-19 – first test tenant is `peter-privat` (`itt-tenant-peter-privat`), model runs in Schlupek's project `itt-schlupek-prod` – CIO.
 - 2026-12-19 – Gemini first, EU is sufficient, command line first – CIO.
 - 2026-12-19 – GitHub repo created by the CIO; `sloopec` needs Write on it explicitly (the org default was not enough).
+- 2026-12-21 – Cloud DPA for Google Cloud accepted in the console (`tos?id=dpast`) – CIO.
 
 ## Proposed decisions (CIO records them)
 
