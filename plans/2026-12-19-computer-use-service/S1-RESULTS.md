@@ -7,6 +7,8 @@ every confirmation the model asked for counted as declined.
 
 ## Summary
 
+> Since 2026-12-21 only `gemini-3.8-flash` is used; 3.5 Flash is outdated. Its results stay here as a record.
+
 | | `gemini-3.8-flash` | `gemini-3.5-flash` |
 |---|---|---|
 | Passed | 8/10 | 8/10 |

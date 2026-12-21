@@ -95,3 +95,14 @@ def test_validate_reports_but_does_not_refuse(tmp_path: Path) -> None:
     assert "offen: Caching" in result.output
     assert "Nachweis fehlt" in result.output
     assert "echte Websites sind erlaubt" in result.output
+
+
+def test_evidence_needs_a_path_or_a_url(tmp_path: Path) -> None:
+    path = _tenant(tmp_path)
+    text = path.read_text("utf-8")
+    linked = text.replace("path: ../docs/dpa.pdf", "url: https://example.com/dpa")
+    path.write_text(linked, "utf-8")
+    assert missing_evidence(load_tenant(path), path) == []
+    path.write_text(text.replace("      path: ../docs/dpa.pdf\n", ""), "utf-8")
+    with pytest.raises(ConfigError):
+        load_tenant(path)

@@ -18,7 +18,8 @@ data_protection:
   evidence:
     - kind: processor_agreement
       title: Auftragsverarbeitungsvertrag des Modellanbieters
-      path: ../docs/external/example-provider/data-processing-agreement.pdf
+      path: ../docs/external/example-provider/data-processing-agreement.md
+      url: https://example.com/legal/data-processing-agreement
       version: "2026-01-01"
       accepted_on: 2026-01-15
   open_items:

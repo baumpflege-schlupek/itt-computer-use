@@ -8,6 +8,7 @@ from typing import Annotated, Literal
 
 import yaml
 from pydantic import (
+    AnyHttpUrl,
     BaseModel,
     ConfigDict,
     Field,
@@ -82,23 +83,31 @@ class BrowserConfig(_Model):
 
 
 class Evidence(_Model):
-    """A document in the tenant repo that supports GDPR-compliant use, e.g. a signed DPA."""
+    """Evidence of GDPR-compliant use, e.g. a DPA: a copy in the tenant repo, a link, or both."""
 
     #: What the document is, e.g. ``processor_agreement``, ``dpia``, ``record_of_processing``.
     kind: Annotated[str, Field(pattern=r"^[a-z][a-z0-9_]*$")]
     title: str
     #: Relative to this tenant.yaml, inside the tenant repo.
-    path: str
+    path: str | None = None
+    #: Where the binding version is published, for terms that apply in their current version.
+    url: AnyHttpUrl | None = None
     version: str | None = None
     #: When the business accepted or signed it, if that applies.
     accepted_on: date | None = None
 
     @field_validator("path")
     @classmethod
-    def _relative(cls, value: str) -> str:
-        if PurePosixPath(value).is_absolute():
+    def _relative(cls, value: str | None) -> str | None:
+        if value is not None and PurePosixPath(value).is_absolute():
             raise ValueError("must be relative to tenant.yaml")
         return value
+
+    @model_validator(mode="after")
+    def _located(self) -> Evidence:
+        if self.path is None and self.url is None:
+            raise ValueError("needs a path, a url or both")
+        return self
 
 
 class DataProtection(_Model):
@@ -132,7 +141,8 @@ class TenantConfig(_Model):
 def missing_evidence(config: TenantConfig, tenant_file: Path) -> list[str]:
     """Evidence paths that do not exist next to the given tenant.yaml."""
     base = tenant_file.parent
-    return [e.path for e in config.data_protection.evidence if not (base / e.path).is_file()]
+    paths = [e.path for e in config.data_protection.evidence if e.path is not None]
+    return [p for p in paths if not (base / p).is_file()]
 
 
 def load_tenant(path: Path) -> TenantConfig:

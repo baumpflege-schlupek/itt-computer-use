@@ -36,7 +36,8 @@ Screenshots can contain personal data. The service therefore enforces where infe
 - No training on customer data without permission. Caching is on by default for up to 24 hours and can be disabled per project ([zero data retention][zdr]).
 - Flagged prompts may be stored for up to 90 days in the selected region and viewed by Google staff. The page describes no opt-out for standard customers; customers with a Cloud Master Agreement are exempt ([abuse monitoring][abuse]).
 - Where the model asks for confirmation, a human must confirm. Google's terms forbid bypassing this ([Computer Use][cu]).
-- The Google Workspace subscription is not the basis for this. Gemini here runs in a Google Cloud project with its own billing. Schlupek already has one: `itt-schlupek-prod` (D-33). The [Cloud Data Processing Addendum][cdpa] amends each agreement separately, so acceptance for **Google Cloud** must be checked, not only for Workspace.
+- Gemini here runs in a Google Cloud project, not under the Workspace subscription. Schlupek already has one: `itt-schlupek-prod` (D-33). Since late 2026 one agreement, the [Google Cloud Terms of Service][gtos], covers both Google Cloud and Workspace (for Workspace from its next renewal). It makes the [Cloud Data Processing Addendum][cdpa] part of the contract in its then-current version, so no separate acceptance is needed and changes to it apply at once (checked 21.12.2026).
+- **Only `gemini-3.8-flash` from 21.12.2026** (CIO): launch stage GA, released 2.9.2026, retirement 2.9.2027 at the earliest ([3.8 Flash][g38]). 3.5 Flash is outdated and no longer used; S1 results for it remain as a record.
 
 **Local model on a Mac**
 
@@ -103,7 +104,7 @@ A dedicated service account with the minimum role, without a key file: attached 
 |----|------|------------|-----------|---------------------|
 | S0 | Test set of 10 browser tasks on synthetic pages, including one with a prompt injection; each with a machine-checked result | – | yes | used by S1, T9, S2 |
 | S1 | Gemini spike: Computer Use with 3.8 Flash and 3.5 Flash on `eu`; measure success rate, duration, cost per task | S0 | yes | in `itt-schlupek-prod`, synthetic data only; cloud steps confirmed individually; if `eu` fails, stop and report, do not use `global` |
-| S3 | Data protection check: Cloud DPA accepted, models used are generally available (no DPA for Pre-GA offerings), caching off, abuse logging assessed, need for a DPIA assessed, record of processing; evidence stored in the tenant repos | – | yes | CIO with data protection adviser; gate for real data |
+| S3 | Data protection check: Cloud DPA in force, models used are generally available (checked per model change) (no DPA for Pre-GA offerings), caching off, abuse logging assessed, need for a DPIA assessed, record of processing; evidence stored in the tenant repos | – | yes | CIO with data protection adviser; gate for real data |
 | S4 | Go/no-go for Gemini; CIO records decisions | S1, S3 | no | |
 
 **Phase 1 – Service core**
@@ -166,6 +167,7 @@ Critical path: S0 → S1 + S3 → S4 → T4 → T6 → T8 → T10/T11 → T12. P
 [abuse]: https://docs.cloud.google.com/gemini/platform/models/safety/abuse-monitoring.md.txt
 [cu]: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/computer-use
 [cdpa]: https://cloud.google.com/terms/data-processing-addendum
+[gtos]: https://cloud.google.com/terms
 [qwen]: https://huggingface.co/mlx-community/Qwen3.8-27B-4bit
 [holo35]: https://huggingface.co/Hcompany/Holo4-35B-A3B
 [holo27]: https://huggingface.co/Hcompany/Holo4-27B
