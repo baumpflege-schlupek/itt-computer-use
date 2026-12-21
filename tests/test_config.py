@@ -47,16 +47,23 @@ data_protection:
 """
 
 
+def _without_protection() -> str:
+    text = EXAMPLE.read_text("utf-8")
+    return text[: text.index("# Whether this business")]
+
+
 def _tenant(tmp_path: Path, status: str = "incomplete", open_items: str = "[Caching]") -> Path:
     (tmp_path / "computer_use").mkdir()
     path = tmp_path / "computer_use" / "tenant.yaml"
-    text = EXAMPLE.read_text("utf-8") + PROTECTION.format(status=status, open_items=open_items)
+    text = _without_protection() + PROTECTION.format(status=status, open_items=open_items)
     path.write_text(text, "utf-8")
     return path
 
 
-def test_data_protection_defaults_to_not_documented() -> None:
-    assert load_tenant(EXAMPLE).data_protection.status == "not_documented"
+def test_data_protection_defaults_to_not_documented(tmp_path: Path) -> None:
+    path = tmp_path / "tenant.yaml"
+    path.write_text(_without_protection(), "utf-8")
+    assert load_tenant(path).data_protection.status == "not_documented"
 
 
 def test_evidence_is_resolved_next_to_the_tenant_file(tmp_path: Path) -> None:
