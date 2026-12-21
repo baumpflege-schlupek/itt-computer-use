@@ -23,3 +23,13 @@ Checks: see `CLAUDE.md`.
 - WebSockets are blocked.
 
 Limit: a site that changes data on a plain GET link is not caught by the approval rule.
+
+## Data protection evidence in the tenant repo
+
+Each business documents in its own tenant repo whether it uses this service in line with the GDPR (DSGVO). The service does not refuse to run without it, but it always knows the status and reports it.
+
+- Store the evidence in the tenant repo, under `docs/external/<provider>/` for documents from a provider and under `docs/data-protection/` for the business's own documents. Examples: the provider's data processing agreement in the accepted version, the record of processing, a data protection impact assessment, or a note why none is needed.
+- Store a provider document as the PDF that was accepted, plus a Markdown copy. If the binding text is not German, add a German version, marked as unofficial unless the provider publishes it.
+- List the evidence in `tenant.yaml` under `data_protection`: `status` (`not_documented`, `incomplete` or `documented`), each document with `kind`, `title`, `path` (relative to `tenant.yaml`), and `version` and `accepted_on` where they apply, plus the `open_items`. `documented` needs at least one document and no open items. See the [example](examples/tenant.yaml).
+- `computer-use config validate` shows the status and the open items. It warns when a listed document is missing, and when real sites are allowed while the use is not fully documented.
+- No personal data in the evidence: no screenshots, no customer data, no signatures beyond what the document itself contains.

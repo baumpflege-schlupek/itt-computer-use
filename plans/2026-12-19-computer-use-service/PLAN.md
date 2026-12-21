@@ -1,6 +1,6 @@
 # Plan: Computer Use as an ITT service (draft v0.3)
 
-> **Status:** draft, 19.12.2026, not approved as a whole. Set by the CIO on 19.12.2026: **Gemini first, EU is sufficient**; the local variant follows later (Phase 3). First test in the Google Cloud project `itt-schlupek-prod`, with `peter-privat` as first test tenant (`itt-tenant-peter-privat`); Schlupek's project only runs the model. First use case: a task given on the command line, carried out in a visible Chrome; no UI of its own at first. S0 and T3 started locally on 19.12.2026. Open questions and proposed decisions are at the end.
+> **Status:** draft, 19.12.2026, not approved as a whole. Set by the CIO on 19.12.2026: **Gemini first, EU is sufficient**; the local variant follows later (Phase 3). First test in the Google Cloud project `itt-schlupek-prod`, with `sloopec-personal` as first test tenant (`itt-tenant-sloopec-personal`, renamed from `itt-tenant-peter-privat` on 21.12.2026); Schlupek's project only runs the model. First use case: a task given on the command line, carried out in a visible Chrome; no UI of its own at first. S0 and T3 started locally on 19.12.2026. Open questions and proposed decisions are at the end.
 > Foundation decisions (D-xx): `itt-mission-control/docs/decisions.md`. Schlupek decisions: `itt-tenant-schlupek/DECISIONS.md`.
 
 ## Context
@@ -103,7 +103,7 @@ A dedicated service account with the minimum role, without a key file: attached 
 |----|------|------------|-----------|---------------------|
 | S0 | Test set of 10 browser tasks on synthetic pages, including one with a prompt injection; each with a machine-checked result | – | yes | used by S1, T9, S2 |
 | S1 | Gemini spike: Computer Use with 3.8 Flash and 3.5 Flash on `eu`; measure success rate, duration, cost per task | S0 | yes | in `itt-schlupek-prod`, synthetic data only; cloud steps confirmed individually; if `eu` fails, stop and report, do not use `global` |
-| S3 | Data protection check: Cloud DPA accepted, caching off, abuse logging assessed, need for a DPIA assessed, record of processing | – | yes | CIO with data protection adviser; gate for real data |
+| S3 | Data protection check: Cloud DPA accepted, models used are generally available (no DPA for Pre-GA offerings), caching off, abuse logging assessed, need for a DPIA assessed, record of processing; evidence stored in the tenant repos | – | yes | CIO with data protection adviser; gate for real data |
 | S4 | Go/no-go for Gemini; CIO records decisions | S1, S3 | no | |
 
 **Phase 1 – Service core**
@@ -112,7 +112,7 @@ A dedicated service account with the minimum role, without a key file: attached 
 |----|------|------------|-----------|---------------------|
 | T0 | Create repo: CI, CLAUDE.md, plugin, OpenWiki; add to `workspace/repos.txt` and roadmap | approval of this plan | no | PRs; D-31 |
 | T1 | Ontology module and telemetry attributes in `itt-ontology` | S4 | yes | additive, minor version |
-| T2 | Tenant config: schema, loader, residency check | T0 | yes | `schema/`, config |
+| T2 | Tenant config: schema, loader, residency check, data protection status with evidence in the tenant repo (reported, not enforced) | T0 | yes | `schema/`, config |
 | T3 | Browser environment: visible Chrome with an empty profile, domain allowlist, action execution, approval before any writing request; session reuse later | – | yes | `environments/` |
 | T4 | Provider interface and `gemini_cloud` | T0, S4 | yes | `providers/`; shared contract tests |
 | T6 | Core: loop, policy, limits, approvals, ledger, telemetry incl. `gen_ai.*` without content | T1, T2, T3, T4 | no | central task |
@@ -150,7 +150,7 @@ Critical path: S0 → S1 + S3 → S4 → T4 → T6 → T8 → T10/T11 → T12. P
 
 1. New Foundation service `itt-computer-use`.
 2. Inference in this service only in the EU or locally; no Claude; no automatic provider fallback. D-29 stays limited to development automation.
-3. New tenant repo `itt-tenant-peter-privat`; it uses the model in Schlupek's Google Cloud project.
+3. New tenant repo `itt-tenant-sloopec-personal`; it uses the model in Schlupek's Google Cloud project.
 4. Gemini via EU endpoint and service account instead of an API key.
 5. Local variant only in Phase 3: OpenAI-compatible adapter, LM Studio first, `mlx-vlm` as alternative.
 

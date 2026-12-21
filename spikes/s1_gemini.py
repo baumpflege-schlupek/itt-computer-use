@@ -4,7 +4,7 @@ Throwaway code (PLAN.md, Phase 0). Synthetic pages only. Nothing from the page, 
 no typed text is printed or stored: the output names actions, results and token counts only.
 
     uv run --extra spike python spikes/s1_gemini.py \
-        ../itt-tenant-peter-privat/computer_use/tenant.yaml
+        ../itt-tenant-sloopec-personal/computer_use/tenant.yaml
 """
 
 from __future__ import annotations

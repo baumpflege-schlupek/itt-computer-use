@@ -10,7 +10,7 @@ from typing import Annotated
 import typer
 
 from intothetree.computer_use.actions import Navigate
-from intothetree.computer_use.config import ConfigError, load_tenant
+from intothetree.computer_use.config import ConfigError, load_tenant, missing_evidence
 from intothetree.computer_use.environments.browser import BrowserSession
 from intothetree.computer_use.evaluation.server import HOST, TestSite
 from intothetree.computer_use.evaluation.tasks import (
@@ -48,6 +48,25 @@ def validate(path: Annotated[Path, typer.Argument(help="tenant.yaml")]) -> None:
         typer.echo(str(exc), err=True)
         raise typer.Exit(1) from exc
     typer.echo(f"gültig: {config.tenant.id}, {config.model.model} in {config.model.location}")
+    protection = config.data_protection
+    typer.echo(f"Datenschutz: {_STATUS[protection.status]}")
+    for item in protection.open_items:
+        typer.echo(f"  offen: {item}")
+    for path_ in missing_evidence(config, path):
+        typer.echo(f"Warnung: Nachweis fehlt im Mandanten-Repo: {path_}", err=True)
+    if config.browser.allowed_hosts and protection.status != "documented":
+        typer.echo(
+            "Warnung: echte Websites sind erlaubt, der DSGVO-konforme Einsatz ist aber nicht "
+            "vollständig dokumentiert.",
+            err=True,
+        )
+
+
+_STATUS = {
+    "not_documented": "nicht dokumentiert",
+    "incomplete": "teilweise dokumentiert",
+    "documented": "dokumentiert",
+}
 
 
 @app.command("tasks")

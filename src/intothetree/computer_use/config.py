@@ -2,11 +2,19 @@
 
 from __future__ import annotations
 
-from pathlib import Path
+from datetime import date
+from pathlib import Path, PurePosixPath
 from typing import Annotated, Literal
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    ValidationError,
+    field_validator,
+    model_validator,
+)
 
 from intothetree.computer_use.policy import HostAllowlist, PolicyError
 
@@ -73,12 +81,58 @@ class BrowserConfig(_Model):
         return value
 
 
+class Evidence(_Model):
+    """A document in the tenant repo that supports GDPR-compliant use, e.g. a signed DPA."""
+
+    #: What the document is, e.g. ``processor_agreement``, ``dpia``, ``record_of_processing``.
+    kind: Annotated[str, Field(pattern=r"^[a-z][a-z0-9_]*$")]
+    title: str
+    #: Relative to this tenant.yaml, inside the tenant repo.
+    path: str
+    version: str | None = None
+    #: When the business accepted or signed it, if that applies.
+    accepted_on: date | None = None
+
+    @field_validator("path")
+    @classmethod
+    def _relative(cls, value: str) -> str:
+        if PurePosixPath(value).is_absolute():
+            raise ValueError("must be relative to tenant.yaml")
+        return value
+
+
+class DataProtection(_Model):
+    """The tenant's own record of whether its use of the service is documented as GDPR-compliant.
+
+    The service does not refuse to run on this. It reports the status, so that nobody has to
+    guess, and warns where real sites are allowed but the use is not documented.
+    """
+
+    status: Literal["not_documented", "incomplete", "documented"] = "not_documented"
+    evidence: list[Evidence] = []
+    #: What is still missing, in the tenant's words.
+    open_items: list[str] = []
+
+    @model_validator(mode="after")
+    def _consistent(self) -> DataProtection:
+        if self.status == "documented" and (not self.evidence or self.open_items):
+            raise ValueError("'documented' needs evidence and no open items")
+        return self
+
+
 class TenantConfig(_Model):
     schema_version: Literal[1]
     tenant: Tenant
     locale: str = "de"
     model: GeminiCloud
     browser: BrowserConfig = BrowserConfig()
+    data_protection: DataProtection = DataProtection()
+
+
+def missing_evidence(config: TenantConfig, tenant_file: Path) -> list[str]:
+    """Evidence paths that do not exist next to the given tenant.yaml."""
+    base = tenant_file.parent
+    return [e.path for e in config.data_protection.evidence if not (base / e.path).is_file()]
 
 
 def load_tenant(path: Path) -> TenantConfig:

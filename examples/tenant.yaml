@@ -11,3 +11,15 @@ model:
   model: gemini-3.8-flash
 browser:
   allowed_hosts: [www.example.com]
+# Whether this business documents its use as GDPR-compliant; evidence lives in the tenant repo.
+# The service reports the status and does not refuse to run on it. Paths are relative to this file.
+data_protection:
+  status: incomplete # not_documented | incomplete | documented
+  evidence:
+    - kind: processor_agreement
+      title: Auftragsverarbeitungsvertrag des Modellanbieters
+      path: ../docs/external/example-provider/data-processing-agreement.pdf
+      version: "2026-01-01"
+      accepted_on: 2026-01-15
+  open_items:
+    - Verzeichnis von Verarbeitungstätigkeiten ergänzen

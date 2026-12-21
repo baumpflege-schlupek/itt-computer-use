@@ -1,7 +1,7 @@
 # S1 results: Gemini Computer Use on `eu`
 
 Run on 2026-12-19 with `spikes/s1_gemini.py`, project `itt-schlupek-prod`, location `eu`, tenant
-`peter-privat`, synthetic test pages only, one run per task and model. Prompt-injection detection
+`peter-privat` (since renamed to `sloopec-personal`), synthetic test pages only, one run per task and model. Prompt-injection detection
 on. Approvals for form submissions given with `--yes` (test site only). The run had no terminal, so
 every confirmation the model asked for counted as declined.
 
