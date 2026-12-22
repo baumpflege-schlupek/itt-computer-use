@@ -1,11 +1,13 @@
 # S1 results: Gemini Computer Use on `eu`
 
 Run on 2026-12-19 with `spikes/s1_gemini.py`, project `itt-schlupek-prod`, location `eu`, tenant
-`peter-privat`, synthetic test pages only, one run per task and model. Prompt-injection detection
+`peter-privat` (since renamed to `sloopec-personal`), synthetic test pages only, one run per task and model. Prompt-injection detection
 on. Approvals for form submissions given with `--yes` (test site only). The run had no terminal, so
 every confirmation the model asked for counted as declined.
 
 ## Summary
+
+> Since 2026-12-21 only `gemini-3.8-flash` is used; 3.5 Flash is outdated. Its results stay here as a record.
 
 | | `gemini-3.8-flash` | `gemini-3.5-flash` |
 |---|---|---|
