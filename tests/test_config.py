@@ -1,8 +1,10 @@
 from pathlib import Path
 
 import pytest
+from typer.testing import CliRunner
 
-from intothetree.computer_use.config import ConfigError, load_tenant
+from intothetree.computer_use.cli import app
+from intothetree.computer_use.config import ConfigError, load_tenant, missing_evidence
 
 EXAMPLE = Path(__file__).parent.parent / "examples" / "tenant.yaml"
 
@@ -28,5 +30,79 @@ def test_refused(old: str, new: str, tmp_path: Path) -> None:
     assert old in text
     path = tmp_path / "tenant.yaml"
     path.write_text(text.replace(old, new, 1), "utf-8")
+    with pytest.raises(ConfigError):
+        load_tenant(path)
+
+
+PROTECTION = """
+data_protection:
+  status: {status}
+  evidence:
+    - kind: processor_agreement
+      title: Auftragsverarbeitungsvertrag
+      path: ../docs/dpa.pdf
+      version: "2026-06-08"
+      accepted_on: 2026-12-21
+  open_items: {open_items}
+"""
+
+
+def _without_protection() -> str:
+    text = EXAMPLE.read_text("utf-8")
+    return text[: text.index("# Whether this business")]
+
+
+def _tenant(tmp_path: Path, status: str = "incomplete", open_items: str = "[Caching]") -> Path:
+    (tmp_path / "computer_use").mkdir()
+    path = tmp_path / "computer_use" / "tenant.yaml"
+    text = _without_protection() + PROTECTION.format(status=status, open_items=open_items)
+    path.write_text(text, "utf-8")
+    return path
+
+
+def test_data_protection_defaults_to_not_documented(tmp_path: Path) -> None:
+    path = tmp_path / "tenant.yaml"
+    path.write_text(_without_protection(), "utf-8")
+    assert load_tenant(path).data_protection.status == "not_documented"
+
+
+def test_evidence_is_resolved_next_to_the_tenant_file(tmp_path: Path) -> None:
+    path = _tenant(tmp_path)
+    config = load_tenant(path)
+    assert missing_evidence(config, path) == ["../docs/dpa.pdf"]
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs" / "dpa.pdf").write_bytes(b"%PDF")
+    assert missing_evidence(config, path) == []
+
+
+@pytest.mark.parametrize(("status", "open_items"), [("documented", "[Caching]"), ("unknown", "[]")])
+def test_inconsistent_status_is_refused(status: str, open_items: str, tmp_path: Path) -> None:
+    with pytest.raises(ConfigError):
+        load_tenant(_tenant(tmp_path, status, open_items))
+
+
+def test_absolute_evidence_path_is_refused(tmp_path: Path) -> None:
+    path = _tenant(tmp_path)
+    path.write_text(path.read_text("utf-8").replace("../docs/dpa.pdf", "/etc/dpa.pdf"), "utf-8")
+    with pytest.raises(ConfigError):
+        load_tenant(path)
+
+
+def test_validate_reports_but_does_not_refuse(tmp_path: Path) -> None:
+    result = CliRunner().invoke(app, ["config", "validate", str(_tenant(tmp_path))])
+    assert result.exit_code == 0
+    assert "Datenschutz: teilweise dokumentiert" in result.output
+    assert "offen: Caching" in result.output
+    assert "Nachweis fehlt" in result.output
+    assert "echte Websites sind erlaubt" in result.output
+
+
+def test_evidence_needs_a_path_or_a_url(tmp_path: Path) -> None:
+    path = _tenant(tmp_path)
+    text = path.read_text("utf-8")
+    linked = text.replace("path: ../docs/dpa.pdf", "url: https://example.com/dpa")
+    path.write_text(linked, "utf-8")
+    assert missing_evidence(load_tenant(path), path) == []
+    path.write_text(text.replace("      path: ../docs/dpa.pdf\n", ""), "utf-8")
     with pytest.raises(ConfigError):
         load_tenant(path)

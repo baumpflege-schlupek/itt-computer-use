@@ -26,6 +26,9 @@ dev = [
     "mypy>=1.10",
     "types-PyYAML>=6.0",
 ]
+spike = [
+    "google-genai>=2.7",
+]
 
 [project.scripts]
 computer-use = "intothetree.computer_use.cli:app"
