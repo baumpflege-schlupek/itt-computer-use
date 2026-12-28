@@ -22,4 +22,9 @@ Active plan: `plans/2026-12-19-computer-use-service/` (PLAN.md, SESSION.md)
 - Whether a business uses the service in line with the GDPR is documented in its tenant repo (`data_protection` in `tenant.yaml`, evidence under `docs/`), never here. The service reports the status and does not block on it. See README, "Data protection evidence in the tenant repo".
 
 <!-- OPENWIKI:START -->
+
+## OpenWiki
+
+@AGENTS.md
+
 <!-- OPENWIKI:END -->

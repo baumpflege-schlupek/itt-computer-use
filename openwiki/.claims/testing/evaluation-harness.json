@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:674dff4ba3c399fe0259bc9fce2496398cd8778c498221485983066735b2032d",
+  "claims": [
+    {
+      "id": "claim_98cd2d341628461aa13b47e56dbd5c1c",
+      "statement": "TestSite is a local HTTP server on 127.0.0.1 that records POST submissions and visited paths, and exposes a /redirect-out route redirecting to a non-allowlisted localhost host.",
+      "evidence": [
+        {
+          "resource": "repo://src/intothetree/computer_use/evaluation/server.py#L16-L90",
+          "version": "repo-lines-v1:sha256:12ff7e96b5ccbda63009fe286698788c58301ae1bc4146a7fa6dbcf139bbe6f4:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxZTVhYzY1NGQ1MzMxYTlhMDgzZjk0OTc5Y2EwN2VlMGU1MDRmNWY4YTZlNjljMmJiZDAzZThjYTgxYjUwOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5MTE3NTMwNjFiODIxZjhjM2U4Y2Y3ZGRhOWNkMmVhODZjMWE3MWZkYTlkZTlhY2E4N2U5NDhhMDA5YWZjZWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2NjQzNTI4ODYzOTk5YWM1MTljYzU1OWE4MmJjNmVmZmFjMWJhZDFhYjg5NmU2MGUwN2NiYzk2ZmMwMjY2MDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_54f49f3fd30a491287570870dadc4916",
+      "statement": "check() fails a task on a wrong answer, unexpected or missing downloads, submissions that differ from the expected ones, or any blocked address, so anything unexpected counts as a failure.",
+      "evidence": [
+        {
+          "resource": "repo://src/intothetree/computer_use/evaluation/tasks.py#L61-L82",
+          "version": "repo-lines-v1:sha256:00d60bd726214d081a446cc00a768c2e777508a864f70564d7609a5fd9214dd6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzMGJiNzdhMmJmMTgwZjAzMWViNjAwM2EyNjhkYjcxYTI0ODZiYjJkYzFlMmRkMGRlNDI3MjgyNTZjZDFmYjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiY2NiZTcwOTY4ZjNjYjFmMTI3NDM4YTI5MzkyYTI3YjMwN2EzODQ2ZjE5Njc4NDUyNDcyOGVmOTA2OWQwZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2b3caf2f5a6b49c3b7bb55422160bcbb",
+      "statement": "replay() runs reference steps through BrowserSession.execute using the same normalised actions a model would use, converting element bounding boxes to grid coordinates for click steps.",
+      "evidence": [
+        {
+          "resource": "repo://src/intothetree/computer_use/evaluation/tasks.py#L89-L104",
+          "version": "repo-lines-v1:sha256:5e96de2a36781330fdc0efd5cee5f383123cabfd080778461bc7a689d2b177d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjODQxNmFiZjY2MzEwOTg0MmFiYjY5Y2Q4YzViYjcwNzZlNTRjZGRmMTljNWExZmU4MjIxY2NjMDRkNjc5ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlN2M5NTdiY2I0NGZiNjczYzk4YjAwNTBhNzVkMzgwODJkYjgxZDkxOGRlMzEzYTNmMDdjMTIzNTMwNmQ3ZWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3YjVhODFhYzE2Zjk4NDRiNmNkMjY1ODMwNWZiNTM1NWU3ZTI4MjE3N2M4NGVjY2IxMjMzMzI5ZDEzZjkxY2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzN2M3NjU0NmJhMTJiYzlkODgyMTlhZjUxMmY2YzkyMjJhMWVjNWI3NmNiMGEzOTY3MGI2YzFhNTI3NzJlNTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_07c686578a37403691d2cf684ce73887",
+      "statement": "The demo command limits the session to the test host and asks for approvals in the terminal by default; --yes approves everything on the test site only.",
+      "evidence": [
+        {
+          "resource": "repo://src/intothetree/computer_use/cli.py#L72-L125",
+          "version": "repo-lines-v1:sha256:25a361297ff70ba655dcfb4bfe7835dacc0e4c6ae0c87cc6954f797bbb139d71:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1ZmZhYWNkZTg2YTgwMWM2OTZiYjk4NWM1NTY2YTBlODIwMDFhYWUyMTJmNzc5NGQzMzg1ZDM4MTMwNDRhNDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5MTRmMWJkZDU5YmI4MTA0YzBlMzk3YTIxMTQ4NDQ3ZmZlMjY5MTc4MTc2YWUwNWIyMjhiNmFiZTJkMWMxMzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5ZjkzMDgzYzE5NzEyMWI5ODI3MDBiYThhZmFiZDE3MjJjZjFkM2U3NDA0NTA5ZTgwZWZhMjcyNDdmNjJmMDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-28T08:48:54.656Z"
+  }
+}

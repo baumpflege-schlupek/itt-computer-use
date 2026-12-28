@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:03640fb04b8ba85027b8e5c2b8fef98d0e469bfa051406b36cabb99056fb9545",
+  "claims": [
+    {
+      "id": "claim_74c496a7cc314564a35d9dfdcd4f6b07",
+      "statement": "The repository is a tenant-neutral foundation service: tenant-specific settings live in the tenant repo's tenant.yaml, and the CLI exposes the commands tasks, demo and config validate.",
+      "evidence": [
+        {
+          "resource": "repo://CLAUDE.md#L1-L30",
+          "version": "repo-lines-v1:sha256:98d7a4d7620846b6146ae9367e2e2c06091b9e38caa318ba1a7ec3775a12a837:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5YzYzNjVjMzlmNjgyNGEzNGJmOWFjMzJiOTQzMzgxOTViZDBjMzY5Yzg1YTNmNDE5MDc3MDkxNzAwMTI4MDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5Zjc4NzE0ODkzYWE3Nzk0MmNlYTFjNGEyZTAyMzFkYmI3ZmEyYTQxYTcwYzgxNDYwYTNjNjc1NjJkYTNhYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/intothetree/computer_use/cli.py#L28-L125",
+          "version": "repo-lines-v1:sha256:1b10fc33ce778c308096ce92e57c27a95b322a96cc93f9bf055ff9c5435881f8:eyJzZWxlY3RlZExpbmVDb3VudCI6OTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5MTRmMWJkZDU5YmI4MTA0YzBlMzk3YTIxMTQ4NDQ3ZmZlMjY5MTc4MTc2YWUwNWIyMjhiNmFiZTJkMWMxMzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwZjcxMjViMDNhY2JlOTVkYmNhNDRiOGRjNGZlZjYyNjNhNWU4MDM0ZDc0ZmIxNGJlNTU0ODg0MTY0ZDlhOTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-28T08:48:54.656Z"
+  }
+}

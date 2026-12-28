@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:7a14ccd151ae47e9085ab2d3f3faf72f654ffa722824de491480d7b609dc21f5",
+  "claims": [
+    {
+      "id": "claim_0d0131f08bc6439880a329644b1dee40",
+      "statement": "The model location must be in an explicit EU allowlist (the eu multi-region plus selected single regions); global and non-EU europe-* regions such as London and Zurich are refused.",
+      "evidence": [
+        {
+          "resource": "repo://src/intothetree/computer_use/config.py#L24-L66",
+          "version": "repo-lines-v1:sha256:bf19124f6f13ed145313524c97b284210e9e174216fde00b22ac1a6fe17129aa:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwZDA1MDFiZmVlZDUxNDQ4NzZlNThhZGQ5NjcwNDMwNDRlMmY2ZjEzZjk0ZGE0MDk0MTI4ZmQ2ZDc2ZWE5YWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlOTA0Yzk1MmQ2NTUzNDg3MTZmMGQ1ZjQ5N2UwYmIwZjk3YTg2YTc0Mjk1NTNjYTA0NjBkYTJhYjMyZTM0YzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhYTBmYjY1MjhmMTY2NWE3OThjNjAzOGIyNjgwMGI0ZDIyZDhiZGFiNGM1YWJjMjQ0NDg4MDAyZDA1NWJkODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2NWM5MWQxMGY1NDlmNWEwYzI1YWQwOTc3ODhlZmI1MWRjOTJhNjBhZjMzNDY3YmQ3NDY3OGY1ZjNhMWE4OWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5855eabcfc4d4f87894a94843b57acb3",
+      "statement": "data_protection status 'documented' requires evidence and no open items, and the service reports the status without refusing to run on it.",
+      "evidence": [
+        {
+          "resource": "repo://src/intothetree/computer_use/cli.py#L45-L65",
+          "version": "repo-lines-v1:sha256:3cc4d3f0d0223c608610ab35eb86597fece14dbf2a7044bc4dc5889a36febb54:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkYTVjNjZlMTdiMTQ1Mzk3ODM0YjhjODU0ZGM0MTkzZTIxMjUxODBhODk5NmExNGMzMTg4MzMyNmIyZWZiY2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxNDY4YTU5Y2I3YTVhN2NjMmZhMzZjMmFlMTc4MDdkMTFjMTIzMmQwNzQxMGE0MmFiNjllYjgwOWY2OWNiMjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwZGYwNTdkMmUwNDJmODNkMmQ1NDM2NzkxNzgxYjNjZWZiMjk1MWNkZGQ4MjFjODc1OGIzODM2NTA1YjIxMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmNWIwYjlmOGNjYjg4MGI4ZDkzNzJmMmY0YTk5YjJiZDE3MzBiMzcyOTFhNjQ3YmMyMjQ0M2M4YTMxODkyY2UifQ"
+        },
+        {
+          "resource": "repo://src/intothetree/computer_use/config.py#L108-L128",
+          "version": "repo-lines-v1:sha256:1628cfec95846ffab4d6872762e98b0c47920e190eaba279d59ff6913b05427d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmNGI3NGU3YWU4NjI0MTQ1ZDA1ODIxNjU1OTBlOTIwZjNiZWY0ODQ2MTFmYjI0M2M1NGZhZDIwM2M3YWY0OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjN2YxZTE0NDQ1MjI0ZjlhOWNlNzA3NDVkOWQ3YTlmOWNlY2Q3ZTNjYjgzNDQ5MDMxMmI0ODM4OWViMTlmMmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNlZjdmYzZmMTZmMzJmNWJiZmQ5OGQwOTkyMmRiZGU3ZTIyOWU0ZjYyMWYwZWM4NTE2NzNmODQwZWJkODdiNTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiNTMwZWRlNGYzZTg4MmQ2ZTg1ZTllNmE3N2JiYTI5NTk5OTk3MWU2NTk5NGU0ZTA0MWJjMDAzYjE1NzhkMmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_593455eee8594614a945dd5d333c4c56",
+      "statement": "Configuration validation errors list field paths and messages without input values so that they do not appear in terminal logs.",
+      "evidence": [
+        {
+          "resource": "repo://src/intothetree/computer_use/config.py#L149-L156",
+          "version": "repo-lines-v1:sha256:a9ed3bad7556c0a41f7b85cad595f80c262b1204544efea1d435657df7d12838:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWRhNWM2NmUxN2IxNDUzOTc4MzRiOGM4NTRkYzQxOTNlMjEyNTE4MGE4OTk2YTE0YzMxODgzMzI2YjJlZmJjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWFjZmZkYmJhNTliNGFkMTQ0MzJkNzE1Njc2M2FhNmUzZjU0NjkyZGRiZDhlODE1YmFmOTNmNjliYzQyNTY2NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGZlMDg2MTQ2YWY1MGU2ODVjNzJlM2I2YWM1NDQ3OGJhYTJlMDYyZTNiMjY3OWE5MmNlNTkxMDc4YmVhMzU1YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-28T08:48:54.656Z"
+  }
+}

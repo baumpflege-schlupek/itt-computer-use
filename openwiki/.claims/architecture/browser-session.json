@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:fca4e77e111077bc934c8d9b76df3d23f5caa5a7546beaadb7341c8f06796b9c",
+  "claims": [
+    {
+      "id": "claim_041910258cf642c7a9b0d5e9cd735d5f",
+      "statement": "Chrome is launched with host-resolver-rules that map every host to NOTFOUND except the allowlisted hosts, which also covers redirects that request interception does not see.",
+      "evidence": [
+        {
+          "resource": "repo://src/intothetree/computer_use/environments/browser.py#L88-L96",
+          "version": "repo-lines-v1:sha256:9d3640b1301e90d45e4c2fe6e1728454966415353e95a24eda7352c579b063b4:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2RlN2M5MjM1YTY5ZjdiM2Q1NzZmY2E0YjYwMDFkMmQyNTFhYzk3ZmY1ODljMmJiZTllYjg2YzNiMTczOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWJmODI2YmU2ZGQ3NGViMmMzNWJjY2RkZDY2NzMzNTFmYzhkZDhiZjQ5OTljZDg3ZTA2Yjg3MDFlN2RmYmRhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWMwZGVlNGFlOWQ1OGI2MzY0OTFiYjc0ZjdlMWQ0YzgzZTZlNTBiNDQ3ZGE3NDg2YjEyNTg1YjBjNzMzNGMwOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTI2MTg0ODhjOWQ5MTQ1NTAwMzJjY2VmN2IxOTc3ODMzOWU2Yjk3YzY4NDhlODRjYWM2NWQwMWFhYTFlZDg5OCJ9"
+        },
+        {
+          "resource": "repo://src/intothetree/computer_use/policy.py#L56-L63",
+          "version": "repo-lines-v1:sha256:8cc37dc250f2eb27c42e4aff00c9b729e0b40926da53a29767867e6918c99912:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGZjMGRjNDYxOTE0OTc3YmQ3NDA5ZTc5ZjM3OWU1MDNjODg3Yzk3N2M2NWMxY2FkMDIzZmMwNjY3YWRlMGE1YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzI1Y2QyNWMyYjFkZmQxOTZlODUwMDM1ZDMyNGRlODEzM2IzODhmYmVlMmU4MTQ4Yjg3NGE5NmFiMzUyOWRjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1f60b22bd3a3485db2f6738b46531fa6",
+      "statement": "Any request whose method is not GET, HEAD or OPTIONS requires approval from an injected approver (default deny_all); denied requests are aborted before reaching the server, and the approval request omits the body.",
+      "evidence": [
+        {
+          "resource": "repo://src/intothetree/computer_use/environments/browser.py#L197-L225",
+          "version": "repo-lines-v1:sha256:1e007f89796bc55696be142b78e730ebea53e62f66ad65a1a4ab38f949d82d40:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwYTdhZjMzYmJmYWNlMGEyOTNjN2QxZWNiZDk5MTEyNTk4NzRmMDViZTM5MjhhYThjODM1NDAxMzIwZDI5NzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxOTVkMzMxM2VjZjM4NzI1NTA2ZDVkNWIyY2ZiZDY5ZWI3MjZlMzA2OWYyNzZmZTA1ZTdhZTJkNmYyYmJkZGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2MmJiZTJmNDE5MzRmY2YwNDAwMjVhMGZlN2VlZDg3OWY5Yjk5MjNkYmU3MjBjZGJkOWEyMDljYmIzMDc3MDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzODlhNGU3MWI2ZmFiM2RiNzFkZDg3YTI0MDU2Yjk3ZDNmZWMzMDI1ZmNhOTQ2NjBkYjljMGE5MzkwZmU1NzYifQ"
+        },
+        {
+          "resource": "repo://src/intothetree/computer_use/policy.py#L12-L31",
+          "version": "repo-lines-v1:sha256:e87dbe9c8493068121ad01a8ebb61131347a80ad0fa4fde55d8f151311fe1d7e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjMjE4NGRhZDMzNDQ3YjU3MzU2NGQ4NzYyMTFhZjg0MzkyNTIwZmFmMTI1Njc1NGNmYmFhNGViMTQzZWNhYjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkYjMxZTA0NzlmY2FhODAzZDRiNTA0YjUwODI3ZTVmYzhhZTExMjYyNDRhYzhkYWJhZWQ0OGM2ZTBjYjM1ZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0NTE3ZmJjMzFiYTI4NzA4YTAxNzRjNWUzZGQyOTUzYmU2ZDcyMDdkZTM3YTczNmM1YWYwYmQ2ZGU1YjMyODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwYjIxYmY4OTVmYWUyZDczOTIwZDkzMTc4Y2ZkNTg0MWNkZjhmOTUyNDUxNmM4YTU2NTg0MzZhNGFjNDhmM2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3daf88d360494516a162015bda02e162",
+      "statement": "Each BrowserSession launches a fresh browser and context, blocks service workers, never connects WebSockets, and dismisses JavaScript dialogs.",
+      "evidence": [
+        {
+          "resource": "repo://src/intothetree/computer_use/environments/browser.py#L227-L240",
+          "version": "repo-lines-v1:sha256:52ce23a8542c2a638cee5652d7fe4c6beb7c44944c99ed21cb61f110d05cc405:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlMGQ3ZGQ3OTAzMmYzNjBiMzA4ZTJjMjZkNjgzNTQwMGEzZTAyMjkzN2JkZGIxYTdjMzI1MmE2NzIxY2RiMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzZTRkMThlZDQ0MDZkMDBjNzUxMjY5N2MwMTViYzQ3YjQwYzczNDAxZGY1ZDJhMWMwYjE0MGRkZjUyYTJkMWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNlOThlMGFkY2IxMDkyMDc1N2IwMjQyNjQxMDQ4Y2UzMGVmZTU5Y2ZiYTVkMWNjMDNiYmE4MDVhMmZjNzIzZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5Y2JmZWE0YjQ4OWZiNTJkMDA5YTM4ZmRhM2M1YTZkODg0ZGE5ZGZmYTRiMjUxOGE2ZGQzZWJjNmNlZDQwMDkifQ"
+        },
+        {
+          "resource": "repo://src/intothetree/computer_use/environments/browser.py#L88-L110",
+          "version": "repo-lines-v1:sha256:67200f54fd681018b9175209313d3fa9de7eb2552359b737154c0470b4bbbecd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkZTdjOTIzNWE2OWY3YjNkNTc2ZmNhNGI2MDAxZDJkMjUxYWM5N2ZmNTg5YzJiYmU5ZWI4NmMzYjE3MzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyZDMxYzNmYzU4YTY0ZGI4M2ZlNTBkNzhmNDI4ODg2OTVkMjcxN2UzN2NiMjk5YmI1OWUxOWI2MTQ4ZTBjODIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjMGRlZTRhZTlkNThiNjM2NDkxYmI3NGY3ZTFkNGM4M2U2ZTUwYjQ0N2RhNzQ4NmIxMjU4NWIwYzczMzRjMDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxY2RhZDAxZjdmODkxZWNjMGY4YWVhYTBkNjhiMjI0MGJhYjA0NzY2YjQzN2JkOWVjODU5YTAxOTcxYWI2OTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f5a32c68922e4e26af1e9aaa5004073a",
+      "statement": "Actions are provider-independent frozen pydantic models in a discriminated union, with coordinates on a 0-999 grid converted to pixels by the session.",
+      "evidence": [
+        {
+          "resource": "repo://src/intothetree/computer_use/actions.py#L1-L88",
+          "version": "repo-lines-v1:sha256:f8c81ef7f9597155263807f508f20f5398f3e7a25e584287fc19133745bcbe82:eyJzZWxlY3RlZExpbmVDb3VudCI6ODgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwNzRkNDlhNjJmNTM3NjM2ZjA1NjgwZDhkMDBhYjk2Y2U5NTNkZDJiMDIwZGE3ZDU3ZjRjYWM3YjI1NjJiYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/intothetree/computer_use/environments/browser.py#L186-L194",
+          "version": "repo-lines-v1:sha256:5f3717a4e6cc33562bf1857e76093e4abb51e7ef5875918817428ccb0814a23c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzYzM2YwZmMwM2I3MmIxYzBlOThhNjZkMDQyYmRiMGZkOGQxODZhYWJjYzc2MjZmM2NiMjk0NWVlYWQzNDI1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg0OWM1MGU0MjZjNmY2ZGE3YTkwY2YyZjc2MjkxZDdiMjU3NzUwNTg5ZmEzZTA5YmRiNjZmNjg5N2FjMDMxZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGI3YmJjNzE1MTU1YjZhMGNlOWM2MDAwZGExZjNiZWIxM2RjMDYzOGIxNWMzODdlY2IyZDJiODc1OTlhNzY0YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzYxOTdjZTQ4MTk2NGZlYWNhNzJmNTlmOTM5Y2NhZDgwOWE2YWI2NmIxNWFjNjAzNjIzOTNlMTQ5MWIyZDc0NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f693d1dfa7f44866abfac5b24f264e18",
+      "statement": "Downloads are saved using only the last path component of the site-suggested file name, with a numeric suffix to avoid overwriting.",
+      "evidence": [
+        {
+          "resource": "repo://src/intothetree/computer_use/environments/browser.py#L242-L257",
+          "version": "repo-lines-v1:sha256:144b51e07820959b3e6197089c29cce338a4e7a319b4943feb269fd0a4898ba3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNzE1MjVlNGZmNGRiYTE5YmYxM2YyMjg2ZjZkOTI1OGI0MDkyNzUyNDVhNjhiMDMxMTYzNjVlY2MyZWEyODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyNzI5MDVjZjIxZjFjN2JiMGNkZDdmOGUxMTJlYWE0NGRkNTkxMzY4OWFhYTk1Yzk0ZWIzZWU3NGMzYzIxM2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3M2Y3YTQ0MTJhMDY0NzczNzlmNDc4ODFkYjYxNGY3MTY1MTVmYjZjMzE0YWQ1NmI4Yzk5YjZiOGFmNjAxM2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-28T08:48:54.656Z"
+  }
+}
