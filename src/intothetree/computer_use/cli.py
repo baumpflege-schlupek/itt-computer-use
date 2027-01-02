@@ -10,7 +10,13 @@ from typing import Annotated
 import typer
 
 from intothetree.computer_use.actions import Navigate
-from intothetree.computer_use.config import ConfigError, load_tenant, missing_evidence
+from intothetree.computer_use.config import (
+    SCHEMA_PATH,
+    ConfigError,
+    load_tenant,
+    missing_evidence,
+    render_schema,
+)
 from intothetree.computer_use.environments.browser import BrowserSession
 from intothetree.computer_use.evaluation.server import HOST, TestSite
 from intothetree.computer_use.evaluation.tasks import (
@@ -60,6 +66,20 @@ def validate(path: Annotated[Path, typer.Argument(help="tenant.yaml")]) -> None:
             "vollständig dokumentiert.",
             err=True,
         )
+
+
+@config_app.command()
+def schema(
+    write: Annotated[
+        bool, typer.Option("--write", help="Die Datei im Repo neu schreiben statt ausgeben")
+    ] = False,
+) -> None:
+    """JSON Schema der tenant.yaml ausgeben."""
+    if write:
+        SCHEMA_PATH.write_text(render_schema(), encoding="utf-8")
+        typer.echo(f"geschrieben: {SCHEMA_PATH}")
+    else:
+        typer.echo(render_schema(), nl=False)
 
 
 _STATUS = {

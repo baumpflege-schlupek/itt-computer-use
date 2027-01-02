@@ -13,6 +13,8 @@ uv run computer-use demo --all --headless --yes
 
 Each business has its own `tenant.yaml` ([example](examples/tenant.yaml)), checked with `computer-use config validate`. Model locations outside the EU are refused.
 
+`computer-use config schema` prints the JSON Schema of `tenant.yaml`, generated from the models in `config.py`; the committed copy is `src/intothetree/computer_use/schema/tenant_config.schema.json`. It helps editors and reviews. Rules that span several fields are only checked by `config validate`.
+
 Checks: see `CLAUDE.md`.
 
 ## Safety rules in the browser
