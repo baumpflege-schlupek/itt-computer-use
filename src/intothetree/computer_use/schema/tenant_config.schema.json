@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "BrowserConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed_hosts": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowed Hosts",
+          "type": "array"
+        }
+      },
+      "title": "BrowserConfig",
+      "type": "object"
+    },
+    "DataProtection": {
+      "additionalProperties": false,
+      "description": "The tenant's own record of whether its use of the service is documented as GDPR-compliant.\n\nThe service does not refuse to run on this. It reports the status, so that nobody has to\nguess, and warns where real sites are allowed but the use is not documented.",
+      "properties": {
+        "status": {
+          "default": "not_documented",
+          "enum": [
+            "not_documented",
+            "incomplete",
+            "documented"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "open_items": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Open Items",
+          "type": "array"
+        }
+      },
+      "title": "DataProtection",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "description": "Evidence of GDPR-compliant use, e.g. a DPA: a copy in the tenant repo, a link, or both.",
+      "properties": {
+        "kind": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Kind",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Path"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        },
+        "accepted_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accepted On"
+        }
+      },
+      "required": [
+        "kind",
+        "title"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "GeminiCloud": {
+      "additionalProperties": false,
+      "description": "Gemini on Google Cloud. Access uses Application Default Credentials, never a key.",
+      "properties": {
+        "provider": {
+          "const": "gemini_cloud",
+          "title": "Provider",
+          "type": "string"
+        },
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "location": {
+          "enum": [
+            "eu",
+            "europe-central2",
+            "europe-north1",
+            "europe-southwest1",
+            "europe-west1",
+            "europe-west3",
+            "europe-west4",
+            "europe-west8",
+            "europe-west9"
+          ],
+          "title": "Location",
+          "type": "string"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "project",
+        "location",
+        "model"
+      ],
+      "title": "GeminiCloud",
+      "type": "object"
+    },
+    "Tenant": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "title": "Tenant",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "tenant": {
+      "$ref": "#/$defs/Tenant"
+    },
+    "locale": {
+      "default": "de",
+      "title": "Locale",
+      "type": "string"
+    },
+    "model": {
+      "$ref": "#/$defs/GeminiCloud"
+    },
+    "browser": {
+      "$ref": "#/$defs/BrowserConfig",
+      "default": {
+        "allowed_hosts": []
+      }
+    },
+    "data_protection": {
+      "$ref": "#/$defs/DataProtection",
+      "default": {
+        "status": "not_documented",
+        "evidence": [],
+        "open_items": []
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "tenant",
+    "model"
+  ],
+  "title": "TenantConfig",
+  "type": "object"
+}

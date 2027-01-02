@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from datetime import date
 from pathlib import Path, PurePosixPath
 from typing import Annotated, Literal
@@ -37,6 +38,10 @@ EU_LOCATIONS = frozenset(
 )
 
 
+#: Generated from the models below; ``computer-use config schema --write`` rewrites it.
+SCHEMA_PATH = Path(__file__).parent / "schema" / "tenant_config.schema.json"
+
+
 class ConfigError(Exception):
     """The tenant configuration is missing or invalid."""
 
@@ -56,7 +61,8 @@ class GeminiCloud(_Model):
     provider: Literal["gemini_cloud"]
     #: Google Cloud project that runs and pays for the model. May belong to another tenant.
     project: str
-    location: str
+    #: The enum only tells the schema what the check below enforces.
+    location: Annotated[str, Field(json_schema_extra={"enum": sorted(EU_LOCATIONS)})]
     model: str
 
     @field_validator("location")
@@ -136,6 +142,17 @@ class TenantConfig(_Model):
     model: GeminiCloud
     browser: BrowserConfig = BrowserConfig()
     data_protection: DataProtection = DataProtection()
+
+
+def render_schema() -> str:
+    """JSON Schema of tenant.yaml, for editors and reviews. Rules that span several fields
+    (evidence needs a path or a url, ``documented`` needs evidence) are only checked on load.
+    """
+    schema = {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        **TenantConfig.model_json_schema(),
+    }
+    return json.dumps(schema, indent=2, ensure_ascii=False) + "\n"
 
 
 def missing_evidence(config: TenantConfig, tenant_file: Path) -> list[str]:
